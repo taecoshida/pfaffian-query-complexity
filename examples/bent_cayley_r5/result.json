@@ -1,0 +1,18 @@
+{
+  "python": "3.11.9",
+  "truth_tables_examined": 65536,
+  "bent_truth_tables": 896,
+  "five_query_recovery_passes": 896,
+  "distinct_labelled_polars": 28,
+  "affine_variants_per_polar": 32,
+  "normalized_variants_per_polar": 16,
+  "zero_at_origin_graphs_checked": 448,
+  "weight_classes": {
+    "6": 280,
+    "10": 168
+  },
+  "table_2_numeric_rows_match": true,
+  "negative_control_rejected": true,
+  "paper": "https://arxiv.org/pdf/1705.04507#page=33",
+  "scope": "finite four-variable test; no graph-isomorphism classification performed; no full-function reconstruction; no priority claim"
+}
