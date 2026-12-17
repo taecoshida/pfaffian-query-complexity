@@ -1,0 +1,3 @@
+# Technical note and documentation
+
+The original technical note (PDF and LaTeX), expert brief, README and reproducibility guide are made available under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/), to the extent that applicable rights exist and can be granted. Attribute the Mathematical Theory Genesis project, research coordinated by Tae Coshida, and preserve the AI-use disclosure when reasonably practicable. The MIT license applies to the formal proof and computational code. Third-party materials remain subject to their own terms. No exclusive right is asserted over mathematical facts or content lacking copyright protection.

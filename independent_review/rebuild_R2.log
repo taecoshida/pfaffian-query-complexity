@@ -1,0 +1,119 @@
+Archive SHA256 09d7938b4fe21dcc11b4627aece01db08fb66db1c82630f07a0411f280c73964
+CRC and complete manifest PASS 50
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Executable SHA256 3344f1fc9044e6aee31dc5c87ff70db0d342542979be41623f8266f5e4dea2b2
+D3 Pf 4fd01c99a04e8b9620cb148d757b333c54fad9b7874b8b9523d5575bc24f393d
+D3 Query faaaa0c54ec0b99003fc5708175a1ea7a07058270d9633809cbb9bbd2b1ee5c3
+D3 Upper 761fe10f7e749bbfea3bc918e032268874416d955f3dc4e54530d5eb764a953c
+D3 Boundary 42e79a9c8e05edcb7e140a239d9bb776f1f6189192747ed95f28be128397b67d
+'D3.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3 Dense 6e356b7bcfcef5bc1e632e3517dad6dd86bacc3aa84ae00c25dc0d3a67044c79
+D3 Reduce 3da4d30362ce2bd639f9de7dfb84322209b95deba39dbffe640c4d9df3c74feb
+D3 Small 8d3b80bc420e80fb49576dbc453051eb59db669029b525624fb7cb82a42a4920
+D3 Step 5560dfa097288e4074db5a51f8377d81dee76cb95bb327c08a9cc686234c2833
+D3 Block 92bdf710dbd2179622c4deee3c97cbe031a4681ca29bb51df7fe666cf0131df7
+D3 Four f345acb1c213489c42fbd57c7c2cb57959b22189e24b25fd3bc319a326646c72
+D3 Six 65ebc79fbc61a07f2c5009c26cc19955c500243027898a63bfd931c5cc69a802
+D3 Classify 023d18720e7f1e563a40ffd4b4d619bd9c2e91f30d39eb706b7d5b65f878878d
+'D3.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3 Cost bb1cdc536bfdc158beea3973829cb835d0d27ade5fb2445114da6e505b9643f7
+D3 Batch f7c69d51d19bb1ac9eb82d0e2eb58e777ad30af04d4c9ee99860264542207a50
+'D3.theoremD3' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3 Sizes 6775f79a4525915dfe8e1ba98fc6f351e06505c8f0fd329a5e9df5d5533e1dc7
+'D3.firstMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3 Optimal b631841ac95162f0b78e007f911eb84bf379fde066501ed01552048469a8ce56
+'D3.totalLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3 Main 3a1ca95020d4675fce461270b1118dae09f108799ebbfcd18b027ba6be203f8d
+'D3.win_iff_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.holePivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.deletePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.exactTwoBatches' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3 Promises a9710892b02b77b5aba156c40c448abf7b8a188023f644f00e64b7a0f8548913
+'D3.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.fullPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.otherLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3 Instances f3b84755b9ec4b67e62f84e8f4f6d13c9d2e358e9f746c02f16459f8e502a021
+'D3.over2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.over3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.overRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+D3.pf {K : Type} [Lean.Grind.Field K] {V : Type} (A : D3.Mat V K) : Nat → List V → K
+D3.Batches {K : Type} [Lean.Grind.Field K] {V : Type} (H : D3.Graph V) (l : List V) (m : Nat) (t : K) (bgt : Nat) : Prop
+D3.Shape {V : Type} (H : D3.Graph V) (l : List V) : Prop
+D3.Star {V : Type} (H : D3.Graph V) (l : List V) : Prop
+D3.existsPf {K : Type} [Lean.Grind.Field K] {V : Type} {n : Nat} {l : List V} (nd : l.Nodup)
+  (len : l.length = 2 * n + 2) (t : K) : ∃ A, D3.pf A (n + 1) l = t
+D3.exactTwoBatches {K : Type} [Lean.Grind.Field K] (n : Nat) (t : K) (ht : t ≠ 0) :
+  have d := 2 * n + 4;
+  have L := List.finRange d;
+  (∀ (H : D3.Graph (Fin d)), D3.Batches H L (n + 2) t (D3.N d - 1) ↔ D3.Shape H L ∨ d = 4 ∧ D3.Star H L) ∧
+    (∀ (H : D3.Graph (Fin d)) (q : Nat), D3.Batches H L (n + 2) t q → D3.N d - 1 ≤ q) ∧
+      (∀ (H : D3.Graph (Fin d)),
+          D3.Batches H L (n + 2) t (D3.N d - 1) → D3.cost H L + d = D3.N d ∨ D3.cost H L + d = D3.N d + 1) ∧
+        (∃ H, D3.Batches H L (n + 2) t (D3.N d - 1) ∧ D3.cost H L = D3.N d - d) ∧
+          ∀ (H : D3.Graph (Fin d)), D3.Batches H L (n + 2) t (D3.N d - 1) → D3.N d - d ≤ D3.cost H L
+'D3.exactTwoBatches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS D3 19 modules; five separate audit axiom checks
+Binary Forms cd3b0d28179fe80ed55bd396cc4601a436511b49afb80b6aa9d08f614aadc245
+Binary Split d81ab435188fd06fd5cf8caba21384789bc29a1ed96983fe9138e552357efc69
+Binary Count 3c096527fa814fd72aa1f84512f592cd39edb2ede39a1785de99e5d435698865
+Binary Difference b32987b4cd0056197271d7516b86c5563c314a53dcda410bdfa4886f184ae4ae
+'MTG.everyDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary Arith 1836a3c30994f5e42151f6e0b458c2246d3a7fa8ad9b3a7a43bd0bc136b59df5
+Binary Lower 361cd71b42d2251c11b1613fe5c2959e8a6a5b254d741db71a560c2c0760a136
+'MTG.adaptiveLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary Fixed 505ae8287462096b3a851a5f50896464c1ae83327b9acfb17192d21e15949af5
+'MTG.fixedProbeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.fixedUpper' depends on axioms: [propext, Quot.sound]
+Binary Rounds 4d81da480ca09727b8ac2bc77a785a53aa2dea0b8369c5c0251cf18bb94bea15
+'MTG.twoRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary Mass 2d4c8ebb644e2393c8c7a60c4c65922eaccdaff77c2501e8fddcb8ee76b31b4c
+Binary Signs 4531530bd475fd4fc23462bd62d42117ec5b99fc4dfa8fc9dca14bab03bfaa27
+'MTG.massSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.existsNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.signAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary Families fd42304b90815c9764a81a0ee3f5d2891b680dd953cda13192fd5d69b1cabffd
+'MTG.familyIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.oldTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary Genesis 454afaf754b0bd7f4a0caff96d86d45242a12fa59ba8346ea3572a51bf883b35
+'MTG.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.fixedMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.fixedAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.adaptiveMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.adaptiveAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.erasures' does not depend on any axioms
+Binary Pivot e8c5869cb01d5cc687ba7abae63557d2e9fe091f5e1360615f9e3cc1d61b9068
+'MTG.commonPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary Separate 7602adcb6a5d2675a1217b239369ac67661ca52e78b2dbcd027aad43718fb905
+Binary Holes ffefd037ce62d9cafdfb7b613e791349ef86d052446170c1a5dfbc01b5ee26d2
+Binary Common fd65fc4cd92c99c4d1fc58192264b4a0c085d60225c0a452cd82cef8df778d80
+Binary Mixed 6ca79f8bb0c07f1fab122462787213f4473bd3b1df9240319c50221ea02c40b0
+'MTG.Holes.no3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.Holes.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.Holes.strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MTG.Candidate (n : Nat) : Type
+MTG.Recovers {n : Nat} {α : Type} (t : MTG.Candidate n → α) : Prop
+MTG.Holes.strategy (n : Nat) :
+  ∃ xs ys,
+    (∀ (r : MTG.Edge (n + 5)), r ∈ xs → r.fst ≠ r.snd) ∧
+      xs.length + (n + 5) + 1 = MTG.N (n + 5) ∧
+        (∀ (t : List Bool),
+            (∀ (p : MTG.Holes.Test (n + 5)), p ∈ ys t → MTG.Holes.legalTest p) ∧ (ys t).length = n + 5) ∧
+          MTG.Recovers fun c => (MTG.readSigns xs c, MTG.Holes.readQ (ys (MTG.readSigns xs c)) c)
+MTG.adaptiveMin {r : Nat} (m : Nat) (t : MTG.Candidate (2 * m) → MTG.V r) (ok : MTG.Recovers t) : MTG.N (2 * m) ≤ r + 1
+'MTG.Holes.strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.adaptiveMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.signAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.familyIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.existsNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Binary 17 modules; five separate audit axiom checks
+ALL PASS

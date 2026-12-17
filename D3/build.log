@@ -1,0 +1,42 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Lean executable SHA-256 3344f1fc9044e6aee31dc5c87ff70db0d342542979be41623f8266f5e4dea2b2
+4fd01c99a04e8b9620cb148d757b333c54fad9b7874b8b9523d5575bc24f393d Pf.lean
+faaaa0c54ec0b99003fc5708175a1ea7a07058270d9633809cbb9bbd2b1ee5c3 Query.lean
+761fe10f7e749bbfea3bc918e032268874416d955f3dc4e54530d5eb764a953c Upper.lean
+3da4d30362ce2bd639f9de7dfb84322209b95deba39dbffe640c4d9df3c74feb Reduce.lean
+8d3b80bc420e80fb49576dbc453051eb59db669029b525624fb7cb82a42a4920 Small.lean
+92bdf710dbd2179622c4deee3c97cbe031a4681ca29bb51df7fe666cf0131df7 Block.lean
+f345acb1c213489c42fbd57c7c2cb57959b22189e24b25fd3bc319a326646c72 Four.lean
+65ebc79fbc61a07f2c5009c26cc19955c500243027898a63bfd931c5cc69a802 Six.lean
+6e356b7bcfcef5bc1e632e3517dad6dd86bacc3aa84ae00c25dc0d3a67044c79 Dense.lean
+5560dfa097288e4074db5a51f8377d81dee76cb95bb327c08a9cc686234c2833 Step.lean
+023d18720e7f1e563a40ffd4b4d619bd9c2e91f30d39eb706b7d5b65f878878d Classify.lean
+'D3.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+bb1cdc536bfdc158beea3973829cb835d0d27ade5fb2445114da6e505b9643f7 Cost.lean
+f7c69d51d19bb1ac9eb82d0e2eb58e777ad30af04d4c9ee99860264542207a50 Batch.lean
+'D3.theoremD3' depends on axioms: [propext, Classical.choice, Quot.sound]
+6775f79a4525915dfe8e1ba98fc6f351e06505c8f0fd329a5e9df5d5533e1dc7 Sizes.lean
+'D3.firstMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+b631841ac95162f0b78e007f911eb84bf379fde066501ed01552048469a8ce56 Optimal.lean
+'D3.totalLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+3a1ca95020d4675fce461270b1118dae09f108799ebbfcd18b027ba6be203f8d Main.lean
+'D3.win_iff_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.holePivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.deletePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.exactTwoBatches' depends on axioms: [propext, Classical.choice, Quot.sound]
+a9710892b02b77b5aba156c40c448abf7b8a188023f644f00e64b7a0f8548913 Promises.lean
+'D3.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.fullPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.otherLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+42e79a9c8e05edcb7e140a239d9bb776f1f6189192747ed95f28be128397b67d Boundary.lean
+'D3.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+f3b84755b9ec4b67e62f84e8f4f6d13c9d2e358e9f746c02f16459f8e502a021 Instances.lean
+'D3.over2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.over3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D3.overRat' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: fresh build of 19 modules and 20 axiom reports.

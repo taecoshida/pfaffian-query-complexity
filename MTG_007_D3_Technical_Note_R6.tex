@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,pdftitle={Two-batch recovery on a nonzero Pfaffian level}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\title{Two-batch recovery on a nonzero Pfaffian level}
+\author{Mathematical Theory Genesis --- MTG-007-D3\\
+\small Research coordinator: Tae Coshida\\
+\small AI-generated mathematical discovery experiment\\
+\small ORCID: \href{https://orcid.org/0009-0005-8592-8389}{0009-0005-8592-8389}}
+\date{17 December 2026 \\ \small Experimental technical note -- human review pending}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let an alternating matrix of even order $d\ge4$ over a field have known nonzero Pfaffian. Put $N=\binom d2$. We classify all sets of entries that can be queried in the first of two batches if exact recovery must use at most $N-1$ scalar entry queries. For $d\ge6$, the first graph has one isolated vertex and a clique on the other vertices with at most one edge deleted. At order four the star is an additional possibility. The minimum worst-case total is $N-1$. Among strategies attaining this total, the minimum first-batch size is $N-d$. We prove the entry-query theorem over arbitrary fields and formalize its complete statement in Lean 4. Over $\mathbb F_2$, allowing bilinear evaluations in the second batch reduces the attainable first size to $N-d-1$ for every even $d\ge6$. The binary upper bound is also formalized. For the pattern consisting of an unobserved star and a matching, we prove sharp thresholds for a linear second batch on paper; the negative direction is partially formalized. An exhaustive calculation in order six gives a minimum of eight first entry queries when the second batch is allowed arbitrary linear queries and the total budget is fourteen. More general first-batch minima are left open.
+\end{abstract}
+\noindent\textbf{Research and AI-use statement.} Tae Coshida initiated and coordinated the investigation. Generative AI carried out mathematical exploration, proof construction, Lean formalization, finite experiments, technical-note drafting, and separate AI-assisted review. Tae Coshida is credited for the design and coordination of the experiment, not as an independent human prover or validator. The results were checked using Lean and reproducible code. Human specialist review and independent verification of publication priority are pending. This public experimental record is provided for inspection; it is not a formal scholarly publication and makes no claim of established priority.
+\vspace{0.5em}
+\section{Model and main theorem}
+
+Let $K$ be any field. Coordinates are labelled and ordered. An alternating matrix satisfies $A_{ii}=0$ and $A_{ij}=-A_{ji}$, including in characteristic two. The promise is $\operatorname{Pf}(A)=t$ for a given $t\in K^\times$. A query reads one upper triangular entry. Each first-batch position is read once. A deterministic strategy selects all second positions using only the first answers. Cost is the maximum total number of scalar answers over feasible matrices. We allow arbitrary computation and require zero error.
+
+Represent the first batch by a simple graph $H$ on the coordinate set and write $U=\overline H$ for the unread pairs. A first graph is \textbf{successful} if some second batch recovers every matrix at cost at most $N-1$.
+
+\textbf{Theorem 1 (entry queries).} Up to relabelling, the successful graphs are exactly
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Order & First graph \\
+\midrule
+$4$ & $K_1\sqcup K_3$, $K_1\sqcup P_3$, or $K_{1,3}$ \\
+even $d\ge6$ & $K_1\sqcup K_{d-1}$ or $K_1\sqcup (K_{d-1}-e)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $P_j$ is a path on $j$ vertices. The optimal total is $N-1$. Among strategies with that total, the minimum first size is $N-d$, and every successful first size belongs to $\{N-d,N-d+1\}$. The theorem holds over finite and infinite fields. In order two a known Pfaffian determines the whole matrix.
+
+\textbf{Proposition 2 (other promises).} Suppose instead that $\operatorname{Pf}(A)$ belongs to a nonempty set $S\subseteq K$. Fixed entry queries require $N$ positions. A two-batch saving is possible exactly when $S$ consists of one nonzero value. In every other case even unrestricted sequential entry queries require $N$ in the worst case.
+
+\section{Entry-query proof}
+
+We use the signed matching definition of the Pfaffian with the empty Pfaffian equal to one. Relabelling multiplies it by the sign of the permutation, so a relabelled argument uses the correspondingly signed nonzero target. All witnesses below use the displayed order of the labels. Write $p_{ij}(A)$ for the coefficient of entry $ij$. It equals the signed Pfaffian after removing the endpoints and is independent of $A_{ij}$.
+
+\textbf{Omission criterion.} At each feasible first answer there must be an unread pair whose coefficient is nonzero at every completion on the level. Indeed, some pair must be omitted. If its coefficient vanishes at a feasible matrix we can change just that entry without changing the Pfaffian or any answers. Conversely, read all remaining entries except one with the stated property and solve a linear equation. In particular, two completions of one answer whose coefficient supports meet only inside $H$ certify failure.
+
+\textbf{Sufficiency.} Place the isolated vertex first. Write $C$ for the interior odd block. Expansion along the star says
+\[
+     \operatorname{Pf}(A)=\sum_{i=1}^{d-1} A_{0i}\,p_i(C),
+     \qquad p_i(C)=(-1)^{i+1}\operatorname{Pf}(C_{\widehat i}).
+\]
+At a feasible completion $p(C)\ne0$. With a fully observed interior choose any nonzero component and omit the corresponding star entry.
+
+If the interior edge $12$ is unknown, write $s=C_{12}$. The first two components of $p(C)$ are independent of $s$. Either offers a pivot if nonzero. Otherwise choose one feasible $s_0$. The vector $p(C(s_0))$ spans the kernel of $C(s_0)$. Indeed expansion with a repeated row gives $Cp=0$, a nonzero cofactor implies rank at least $d-2$, and the odd alternating block is singular. The kernel vector has its first two entries zero, so it stays in the kernel for every $s$. All feasible cofactor vectors are therefore proportional. Choose any nonzero coordinate of that line. Each cofactor is affine in $s$, so evaluations at 0 and 1 suffice to find a nonzero vector when one exists. Read $12$ and the remaining star entries together. The first batch has $N-d$ positions, and the second has $d-1$.
+
+For $d=4$ the additional star works by expansion in the three opposite entries. At least one star value is nonzero.
+
+The Lean proof replaces the kernel calculation by a specialization of the overlapping Pfaffian identity [1]. In word notation write $P(v)$ for the Pfaffian on the ordered indices $v$. For an even word $s$ the conditions $P(xis)=P(yis)=0$ imply
+\[
+       P(zxyis)P(s)=P(xys)P(zis).
+\]
+This follows by expanding the signed exchange sum on the odd words $is$ and $zxys$ in the two possible orders. Terms containing a repeated index vanish. Thus if $P(s)\ne0$, feasibility forces $P(xys)\ne0$. If all such $P(s)$ vanish, the remaining pivot coefficients are independent of the missing pair $xy$. The proof in the archive derives the exchange identity directly from the recurrence.
+
+\textbf{Reduction.} A perfect matching in $H$ prevents success. Give its edges nonzero weights adjusted to achieve $t$, with all other entries zero. The coefficient support is exactly that matching. The empty graph also fails, by two edge-disjoint perfect matching completions of its single first answer.
+
+If $ab\in H$ and $d\ge6$, success implies success of the induced first graph after deleting $a,b$. Move them to the front. Pad each smaller matrix with an independent alternating pair of weight 1, and set all cross entries to zero. A cross coefficient vanishes because one of the padded vertices becomes isolated in the minor. The edge $ab$ was read. Every available pivot is therefore internal and works throughout the smaller fibre. The signed target after permutation is still nonzero.
+
+\textbf{Order four.} At most one observed edge leaves two disjoint perfect matchings in $U$. Otherwise all observed edges must pairwise meet. The possibilities with at least two edges are exactly the three graphs listed.
+
+\textbf{Order six.} We give an elementary argument avoiding any matching existence theorem. All edges named in a matrix carry weight 1 unless another weight is specified. All unnamed entries are zero.
+
+\begin{enumerate}
+\item The unread graph cannot contain a five-vertex path. Label its edges $12,02,04,34$. In both matrices use $15,35$. In the first set $A_{12}=1$ and $A_{04}=-t$. In the second set $B_{34}=1$ and $B_{02}=-t$. The Pfaffians are $t$. The coefficient supports are respectively $\{04,12,35,23\}$ and $\{02,34,15,14\}$. They are disjoint.
+\item A four-cycle in $U$ must be a whole component, since an outside neighbour gives a five-vertex path. All cross edges to the two remaining vertices are observed. Any observed edge among the four then gives a perfect matching in $H$. Thus the component must be $K_4$. If the remaining pair is observed, deletion leaves an empty graph at order four. Otherwise label the remaining pair $01$ and the four vertices $2,3,4,5$. Fix the observed cross entries $02=13=1$, all others zero. Add $45=-t$ for the first completion. The only possible omitted position there is $45$. For the second add $01=23=24=1$ and $35=-t$ instead. Its unique contributing matching is $01,24,35$. The coefficient at $45$ is $1-1=0$. Thus no four-cycle is possible.
+\item If every component of $U$ has size at most three, order the components consecutively and pair positions three apart to obtain an observed perfect matching. A component of size four forces a four-clique as above. If a component has size five, two disjoint observed edges in it suffice for an observed perfect matching. Otherwise its observed edges lie in a star or a triangle, since they pairwise intersect. The unread graph then contains $K_4$ or $K_{2,3}$, both impossible.
+\item Hence $U$ is connected. A longest path of two edges gives a star, since there are six vertices and any extra edge between leaves extends the path. Otherwise take a longest path $a,b,c,d$ with three edges. Each of the two outside vertices attaches directly to $b$ or $c$. Indeed, any path of length two from outside into the displayed path, or an attachment at an endpoint, gives a five-vertex path. The outside vertices are nonadjacent and neither can attach to both middle vertices. The chord $ad$ is excluded by the four-cycle. If both $ac$ and $bd$ are observed, these edges and the outside pair give an observed perfect matching. Thus one chord, say $ac$, is unread. The other cannot also be unread, by the four-cycle. All outside attachments must be at $c$ since an attachment at $b$ gives a path through $b,a,c,d$. This gives an unread star plus one edge.
+\end{enumerate}
+
+For the formal base case we normalize one observed edge $ab$. The remaining four vertices can be named so that $cd,ce$ are observed and $df,ef$ are unread. The Lean certificate uses 29 instances of matching, path, four-cycle and cancellation obstructions. It checks their logical implications for this normalized graph. No external enumeration is trusted by the theorem.
+
+\textbf{Induction.} Let $d\ge8$ be even. Delete the ends of an observed edge $ab$. Induction gives an isolate $z$ and a set $C$ of $d-3$ vertices with at most one missing edge. Delete the ends of an observed edge in $C$ instead. At least three vertices of $C$ remain and none is isolated within that set. If $z$ meets $a$ or $b$, the triple $a,b,z$ has no isolate either, a contradiction. Hence $z$ is globally isolated.
+
+In $G=H-z$, deleting the endpoints of any observed edge leaves at most one hole because the isolate $z$ survives. If $G$ has two holes, let $T$ be their endpoints, three or four vertices. No edge can lie outside $T$, since deleting it leaves both holes. At least three vertices lie outside $T$, so no edge can lie inside $T$ either. Deleting a cross edge now leaves at least two vertices in each of two independent sets, giving two holes. This is impossible.
+
+\textbf{Optimality.} If the total were at most $N-2$, adding any unread edge to the first batch would still allow success at cost at most $N-1$, by ignoring its extra answer when choosing the second batch. In order at least six connect the isolate to one other vertex. The resulting graph has no isolate. In order four a path plus isolate can be extended to contain a perfect matching, as can the other two types. This contradicts the classification. Counting the edges of the listed graphs gives the first-size claims.
+
+\textbf{Proof of Proposition 2.} A fixed saving would give a successful empty first batch on a single allowed target, which is impossible by the matching argument, also on the zero level by changing one position of the zero matrix. If $0\in S$, the zero matrix requires every entry. If $S$ has at least two values, at any feasible matrix and any unread entry, its coefficient is either zero or nonzero. In the former case change that entry arbitrarily. In the latter solve for the entry using a different allowed value. Every path of a correct deterministic strategy therefore reads all entries. The one-value nonzero case follows from Theorem 1. $\square$
+
+\section{A change of query model}
+
+Keep the first batch coordinate-based. In batch two allow arbitrary $K$-linear scalar functionals of $A$. A bilinear evaluation $u^TAv$ with selected vectors is such a functional. The constructions here need only bilinear evaluations. The target budget remains $N-1$.
+
+\textbf{Theorem 3 (an unread star and a matching).} Suppose the only unread entries are the star of vertex 0 and a matching of $r$ edges inside the other $d-1$ vertices. The target budget is attainable precisely for
+\[
+ r\le 2 \quad(K=\mathbb F_2), \qquad
+ r\le 1 \quad(|K|>2).
+\]
+With exactly two additional edges sharing an endpoint, the target is unattainable over every field. In particular, for even $d\ge6$ the binary construction uses $N-d-1$ first queries and $d$ second queries. The theorem classifies this pattern of unread entries. It leaves open first sets of other types in higher dimensions.
+
+\subsection{A binary upper bound with two disjoint holes}
+
+For each feasible choice of the two missing bits, the interior block $C$ has a one-dimensional radical, with unique nonzero vector $x$. Write $X$ for the set of these vectors. There are at most four.
+
+\textbf{Lemma.} There is a linear functional $F$ on the interior space such that $F(x)=1$ for every $x\in X$.
+
+Suppose three members sum to zero. Among their bit pairs there is a pair equal to the componentwise majority, since each majority occurs at least twice among the three. Denote the corresponding blocks by $C,D,E$, with $C$ the majority block and nonzero radical vectors $x,y,w$. Then $x+y=w$, and $Cy=Cw$. In each column, $C$ agrees with the corresponding column of $D$ or $E$, since the holes have disjoint endpoints. Alternating matrices in characteristic two are symmetric, so the corresponding row also agrees. In the former case the relevant component of $Cy$ equals that of $Dy=0$; in the latter case the common component of $Cw$ equals that of $Ew=0$. Hence the common vector $Cy=Cw$ is zero. This would put $y$ in the radical of $C$, forcing $y=x$ and $w=0$, a contradiction.
+
+The system $F(x)=1$ is consistent because an inconsistent binary system would give an odd subset summing to zero. Among at most four distinct vectors, the only possible sizes are one and three. The former is excluded by definition and the latter by the preceding argument. $\square$
+
+Write $P$ for the unknown star row, a linear functional. From nondegeneracy $P(x)=1$ for the actual radical vector. Choose $j$ with $F(e_j)=1$. Batch two reads both missing bits and
+\[
+        P(e_i+F(e_i)e_j),\qquad i\ne j.
+\]
+The displayed vectors form a basis of $\ker F$ and the actual $x$ lies outside. These data determine $P$ uniquely. The total is $(N-d-1)+2+(d-2)=N-1$. There is no need to adapt after learning the two missing bits. The formal proof chooses $F,j$ as functions only of the first answer list.
+
+For the original binary observation model let $g(x)=(-1)^{f(x)}$ for a quadratic refinement with positive sign sum and nondegenerate polar form $A$. The query on $0,u,v$ returns the sign of $\sum_x g(x)g(x+u)g(x+v)$. The identity $g(x)g(x+u)g(x+v)=(-1)^{A(u,v)}g(x+u+v)$ shows that a negative sign is exactly the bit $A(u,v)$. Thus the displayed evaluations are ordinary three-point signs with distinct points. The recovered object is the labelled family of translates, with row order ignored. Two normalized refinements of the same form differ by translation because every linear functional is represented by pairing with some vector, and normalization fixes the additive constant. The binary lower bound $N-1$ for arbitrary bit transcripts is also verified in the inherited development.
+
+\subsection{Difference sets and negative results}
+
+Fix the first response. Write $X_t\subset K^h$ for the feasible unread vectors when $h$ positions are unread. A linear second batch of at most $h-1$ scalar answers has a nonzero kernel direction. If $X_t-X_t=K^h$ it cannot identify the vector. Over $\mathbb F_2$, the converse also holds. A missing nonzero difference spans a line that can be used as the kernel of a linear projection to $h-1$ coordinates. Over larger fields the full punctured line must avoid the differences.
+
+In the examples write $s$ for the internal holes and $P$ for the star. If $p(s)$ and $p(s+\delta)$ are linearly independent then any prescribed star displacement $v$ is possible. The two independent equations are $Pp(s)=t$ and $(P+v)p(s+\delta)=t$. When both vectors are equal and nonzero it suffices that $vp(s)=0$. Extra coordinates can be padded by fixed independent alternating pairs of weight one. Their star coordinates do not enter the level equation.
+
+\textbf{Two adjacent holes.} Use an interior block of order three with the two holes variable and its third entry zero. With signed names for the star coordinates the residual level is $u x+v y=t$. For nonzero hole displacement choose $(u,v)$ independent of it. For zero hole displacement choose a nonzero $(u,v)$ orthogonal to the star displacement. This gives all differences.
+
+\textbf{Two disjoint holes over $|K|>2$.} Use the order-five interior on labels $1,\ldots,5$ with $12=u,34=v,15=35=1$ and other entries zero. In star order the cofactor vector is $(0,-v,0,-u,uv)$. The residual equation is
+\[
+                  ux+vy+uvz=t.
+\]
+If the displacement in $(u,v)$ is nonzero, independent first two coefficients can be chosen as above. For a pure star displacement $(a,b,c)$ in these signed coordinates, seek $(u,v)\ne(0,0)$ with $ua+vb+uvc=0$. If $b=0$, take $(0,1)$. Otherwise choose $u\ne0$ with $b+uc\ne0$, possible since at most one nonzero choice is forbidden, and take $v=-ua/(b+uc)$. This gives all differences. The step fails over $\mathbb F_2$ for $a=b=c=1$.
+
+\textbf{Three disjoint holes over $\mathbb F_2$.} Index a seven-vertex interior from 0 to 6 for this construction only. The unknown edges are $01,23,45$. The known nonzero edges are $02,04,24,16,36,56$. In order of hole mask $s=s_{01}+2s_{23}+4s_{45}$ the eight cofactor vectors, encoded as $\sum_i p_i2^i$, are
+
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+$s$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule
+$p(s)$ & 0 & 40 & 34 & 26 & 10 & 38 & 41 & 85 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table follows by expanding the six-vertex minors, or by row reduction on each odd block. For any nonzero hole displacement one can choose two nonzero masks differing by it. The corresponding vectors are distinct and independent. For a pure star displacement the three vectors at masks $1,2,4$ sum to zero, so at least one pairs to zero with the displacement. Hence every difference occurs.
+
+\textbf{Additional disjoint holes.} Here is a common extension of the two negative examples. Replace the last interior vertex by an odd path $0,1,\ldots,2m$, attaching all its previous neighbours at the last path vertex. On this path set the consecutive edges alternately to $1,h_1,1,h_2,\ldots,1,h_m$. The $h_i$ are precisely the additional holes. Set every remaining new interior entry to zero. The signed cofactor vector of the path is
+\[
+       w(h)=(h_1\cdots h_m,0,h_2\cdots h_m,0,\ldots,h_m,0,1).
+\]
+For the combined block the old vector $(p',p_*)$ becomes $(p',p_*w(h))$. Indeed in a minor deleting an old index the path must use the last vertex to connect to the old block, leaving a unique perfect matching of weight one. In a minor deleting a path index no connection is possible by parity and the two remaining even parts factor. Thus the original vector is recovered by retaining the leading coordinates and the last one.
+
+For the binary example any displacement changing one of the first three holes still admits independent pivots. Under an extra-hole displacement alone, the three vectors with masks $1,2,4$ are unchanged since each has last component zero. They still obstruct every star displacement. In the larger-field example a displacement changing either original hole admits independent vectors. If only the extra holes change, compare $h=(1,\ldots,1)$ with $h+\delta$ and set $u=v=1$. The vectors $w$ differ, as seen at the last changed factor, while the same nonzero leading components force independence. For a pure star displacement keep $h$ fixed and apply the original two-hole argument, absorbing the tail by pairing with $w(h)$. This proves Theorem 3. $\square$
+
+\subsection{Small-dimensional check}
+
+For $d=6$ over $\mathbb F_2$, enumerate all 32,768 first graphs up to label permutations with multiplicities, and form the difference sets in each feasible first fibre. The complete counts of successful labelled graphs with a linear second batch are 90 at size 8, 60 at size 9 and 6 at size 10. The 90 graphs are exactly the star-plus-two-disjoint-holes pattern in the complement. In order four the counts are unchanged at 12 and 8. These finite minima refer to coordinate first batches. The order-six decoder was separately run on all 13,888 nonsingular forms and verified against a matching expansion. Of 256 first transcripts, 62 have no common single star pivot. At order eight the specified three-hole witness has 448 completions and all 1,024 differences in the ten-dimensional unread space.
+
+\section{Scope, comparison and open questions}
+
+The linear-query version of the total bounds over finite fields follows from earlier counting and matrix-difference arguments, summarized in the accompanying review. The graph classification uses individual entries. Theorem 3 gives one exact boundary when the second batch is more flexible. The minimum first size for arbitrary linear first queries remains open here, as does the classification of all coordinate first sets with a general linear second batch in order at least eight.
+
+Classical identities for Pfaffians [1] underpin the algebra. Existing work on algebraic matroids and low-rank completion [2--5, 10] concerns different varieties or generic or sampling-based observations. Meshulam [7] relates maximum rank in an affine alternating-matrix space to the matching number of an associated graph. The classification of affine spaces of alternating matrices with prescribed or bounded rank [8, 9] provides a further related framework. In our problem a first response defines an affine coordinate space, and its intersection with the prescribed Pfaffian level is the candidate set. Its recovery by a second batch therefore asks a distinct question from the maximum rank in an affine space or the dimension of an affine space of fixed rank. The present fibre has a specified nonzero Pfaffian, and every feasible first response must admit a second batch. Edge-query learning [6] studies other graph families. Over $\mathbb F_2$ the graphs in this paper have an odd number of perfect matchings, and the whole graph is the unknown object. No directly equivalent two-batch classification was identified in the sources checked. This comparison is provisional; specialist bibliographic review and human peer review are pending.
+
+\section{Formal scope}
+
+Theorem 1, including the cost and deterministic two-batch definitions, is formalized in Lean 4.37.0 with Std. See \texttt{D3.exactTwoBatches}. For Proposition 2, fixed entry queries and the two-batch dichotomy are formalized. The sequential extension for other promises is given on paper. The binary construction in §3.1 is formalized in a separate development using normalized Boolean functions, via \texttt{MTG.Holes.strategy}. The two algebraic difference lemmas for adjacent and disjoint holes are formalized. The remaining linear algebra, the seven-vertex obstruction and the path extension in §3.2 are paper proofs with finite checks. The computer classification in §3.3 is a reproducible finite calculation. The Lean development establishes exact identification, not an implementation of a time-optimal query selector, an experimental speedup, or noise tolerance. In the binary model no formal adapter between the alternate representations of nondegeneracy and Pfaffian one has been supplied; the mathematical equivalence is standard. Separate AI-assisted review reproduced the clean Lean builds and finite calculations using independent checking scripts. Human specialist review and exhaustive bibliographic review are pending.
+
+\begin{thebibliography}{10}
+\bibitem{r1} D. E. Knuth. \href{https://arxiv.org/abs/math/9503234}{Overlapping Pfaffians}. Electronic Journal of Combinatorics, 1996.
+\bibitem{r2} D. I. Bernstein. \href{https://arxiv.org/abs/1612.06797}{Completion of tree metrics and rank-2 matrices}.
+\bibitem{r3} L. Crespo Ruiz and F. Santos. \href{https://arxiv.org/abs/2203.04633}{Multitriangulations and tropical Pfaffians}.
+\bibitem{r4} F. J. Király, L. Theran and R. Tomioka. \href{https://jmlr.org/papers/v16/kiraly15a.html}{The Algebraic Combinatorial Approach for Low-Rank Matrix Completion}. JMLR 16 (2015).
+\bibitem{r5} A. Krishnamurthy and A. Singh. \href{https://arxiv.org/abs/1407.3619}{On the Power of Adaptivity in Matrix Completion and Approximation}.
+\bibitem{r6} N. S. Mande, S. Sanyal and V. Zamaraev. \href{https://arxiv.org/abs/2507.03151}{Complexity of learning matchings and half graphs via edge queries}.
+\bibitem{r7} R. Meshulam. \href{https://arxiv.org/abs/1703.05551}{Maximal rank in matrix spaces via graph matchings}. Linear Algebra and its Applications, 2017, Theorem 1.2.
+\bibitem{r8} C. de Seguins Pazzis. \href{https://arxiv.org/abs/2307.10347}{On affine spaces of alternating matrices with constant rank}. Linear and Multilinear Algebra 73 (2025), 577--591.
+\bibitem{r9} C. de Seguins Pazzis. \href{https://arxiv.org/abs/1507.06213}{Affine spaces of symmetric or alternating matrices with bounded rank}. Linear Algebra and its Applications, 2016.
+\bibitem{r10} J. Chen, X. Li and Z. Ma. \href{https://jmlr.org/papers/volume23/21-1148/21-1148.pdf}{Nonconvex Matrix Completion with Linearly Parameterized Factors}. JMLR 23 (2022), 1--35, Section 3.2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,156 @@
+{
+  "seed": 8291,
+  "decoder": [
+    {
+      "d": 6,
+      "first": 8,
+      "second": 6,
+      "first_transcripts": 256,
+      "feasible": 256,
+      "need_noncoordinate_star_direction": 62,
+      "successful_decodes": 13888,
+      "max_chosen_weight": 3,
+      "coverage": "all"
+    },
+    {
+      "d": 8,
+      "first": 19,
+      "second": 8,
+      "first_transcripts": 350,
+      "feasible": 346,
+      "need_noncoordinate_star_direction": 66,
+      "successful_decodes": 1720,
+      "max_chosen_weight": 3,
+      "coverage": "sample"
+    },
+    {
+      "d": 10,
+      "first": 34,
+      "second": 10,
+      "first_transcripts": 350,
+      "feasible": 348,
+      "need_noncoordinate_star_direction": 63,
+      "successful_decodes": 1819,
+      "max_chosen_weight": 3,
+      "coverage": "sample"
+    },
+    {
+      "d": 12,
+      "first": 53,
+      "second": 12,
+      "first_transcripts": 350,
+      "feasible": 347,
+      "need_noncoordinate_star_direction": 31,
+      "successful_decodes": 1758,
+      "max_chosen_weight": 3,
+      "coverage": "sample"
+    }
+  ],
+  "three_holes": [
+    {
+      "k": 7,
+      "gaps": 3,
+      "direction_classes": 8,
+      "base_profiles": [
+        0,
+        40,
+        34,
+        26,
+        10,
+        38,
+        41,
+        85
+      ]
+    },
+    {
+      "k": 9,
+      "gaps": 4,
+      "direction_classes": 16,
+      "base_profiles": [
+        0,
+        40,
+        34,
+        26,
+        10,
+        38,
+        41,
+        277
+      ]
+    },
+    {
+      "k": 11,
+      "gaps": 5,
+      "direction_classes": 32,
+      "base_profiles": [
+        0,
+        40,
+        34,
+        26,
+        10,
+        38,
+        41,
+        1045
+      ]
+    },
+    {
+      "k": 13,
+      "gaps": 6,
+      "direction_classes": 64,
+      "base_profiles": [
+        0,
+        40,
+        34,
+        26,
+        10,
+        38,
+        41,
+        4117
+      ]
+    },
+    {
+      "k": 15,
+      "gaps": 7,
+      "direction_classes": 128,
+      "base_profiles": [
+        0,
+        40,
+        34,
+        26,
+        10,
+        38,
+        41,
+        16405
+      ]
+    }
+  ],
+  "direct_three": {
+    "size": 448,
+    "differences": 1024
+  },
+  "two_hole_fibres": [
+    {
+      "q": 2,
+      "level1_size": 12,
+      "differences": 31,
+      "ambient": 32
+    },
+    {
+      "q": 3,
+      "level1_size": 72,
+      "differences": 243,
+      "ambient": 243
+    },
+    {
+      "q": 4,
+      "level1_size": 240,
+      "differences": 1024,
+      "ambient": 1024
+    },
+    {
+      "q": 5,
+      "level1_size": 600,
+      "differences": 3125,
+      "ambient": 3125
+    }
+  ]
+}
