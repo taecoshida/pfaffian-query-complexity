@@ -28,6 +28,10 @@ python check_all.py
 
 See REPRODUCE.md for separate proof roots, optional executable path and independent checking scripts. The package has a SHA-256 manifest. Prior literature is discussed in the manuscript. Corrections and literature pointers are welcome.
 
+## Subsequent AI-assisted review (2026-12-17)
+
+The project coordinator received separate review reports from Grok and Claude. Grok reported exhaustive order-four checks over F₅ across all 64 first-batch graphs, without recompiling Lean. Claude reported a clean Lean 4.37.0 build and independent finite checks at order four over F₂, F₃ and F₅, and at order six over F₂ (156 graph types; optimum 14 queries, no type attaining 13). These reports support the entry-query theorem within their tested scope; the actual test scripts, raw logs and immutable reviewed commit identifiers have not been supplied. They do not complete the negative mixed-model formalization, confirm priority, or constitute human peer review. The reviewers differed in their assessment of research significance.
+
 ## Attribution and publication status
 
 Research coordination and project direction are attributed to Tae Coshida (ORCID 0009-0005-8592-8389). Generative AI contributed to mathematical exploration, proof construction, Lean source, computations, writing, and separate AI-assisted review. Human specialist review and confirmation of priority remain pending. Tae Coshida is credited for initiating and coordinating the experiment, not as a person who independently derived or verified the proofs. This material is not submitted to a journal or preprint archive; any such submission will be considered only after human specialist assessment. Corrections or counterexamples may be reported via GitHub Issues.
