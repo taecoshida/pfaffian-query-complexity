@@ -1,0 +1,49 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Lean executable SHA-256 3344f1fc9044e6aee31dc5c87ff70db0d342542979be41623f8266f5e4dea2b2
+4fd01c99a04e8b9620cb148d757b333c54fad9b7874b8b9523d5575bc24f393d D3/Pf.lean
+cd3b0d28179fe80ed55bd396cc4601a436511b49afb80b6aa9d08f614aadc245 Binary/Forms.lean
+d81ab435188fd06fd5cf8caba21384789bc29a1ed96983fe9138e552357efc69 Binary/Split.lean
+3c096527fa814fd72aa1f84512f592cd39edb2ede39a1785de99e5d435698865 Binary/Count.lean
+b32987b4cd0056197271d7516b86c5563c314a53dcda410bdfa4886f184ae4ae Binary/Difference.lean
+'MTG.everyDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+1836a3c30994f5e42151f6e0b458c2246d3a7fa8ad9b3a7a43bd0bc136b59df5 Binary/Arith.lean
+361cd71b42d2251c11b1613fe5c2959e8a6a5b254d741db71a560c2c0760a136 Binary/Lower.lean
+'MTG.adaptiveLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+505ae8287462096b3a851a5f50896464c1ae83327b9acfb17192d21e15949af5 Binary/Fixed.lean
+'MTG.fixedProbeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.fixedUpper' depends on axioms: [propext, Quot.sound]
+4d81da480ca09727b8ac2bc77a785a53aa2dea0b8369c5c0251cf18bb94bea15 Binary/Rounds.lean
+'MTG.twoRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2d4c8ebb644e2393c8c7a60c4c65922eaccdaff77c2501e8fddcb8ee76b31b4c Binary/Mass.lean
+4531530bd475fd4fc23462bd62d42117ec5b99fc4dfa8fc9dca14bab03bfaa27 Binary/Signs.lean
+'MTG.massSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.existsNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.signAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+fd42304b90815c9764a81a0ee3f5d2891b680dd953cda13192fd5d69b1cabffd Binary/Families.lean
+'MTG.familyIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.oldTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+454afaf754b0bd7f4a0caff96d86d45242a12fa59ba8346ea3572a51bf883b35 Binary/Genesis.lean
+'MTG.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.fixedMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.fixedAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.adaptiveMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.adaptiveAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.erasures' does not depend on any axioms
+e8c5869cb01d5cc687ba7abae63557d2e9fe091f5e1360615f9e3cc1d61b9068 Binary/Pivot.lean
+'MTG.commonPivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+7602adcb6a5d2675a1217b239369ac67661ca52e78b2dbcd027aad43718fb905 Binary/Separate.lean
+ffefd037ce62d9cafdfb7b613e791349ef86d052446170c1a5dfbc01b5ee26d2 Binary/Holes.lean
+fd65fc4cd92c99c4d1fc58192264b4a0c085d60225c0a452cd82cef8df778d80 Binary/Common.lean
+6ca79f8bb0c07f1fab122462787213f4473bd3b1df9240319c50221ea02c40b0 Binary/Mixed.lean
+'MTG.Holes.no3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.Holes.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.Holes.strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+60b02a89c57f5b0958d31652b0d2d158c2ff3fba80ad71c05438926098371baf Bridge/PfaffianBridge.lean
+'MTG.PfaffianBridge.nd_iff_pf_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.PfaffianBridge.coordMat_fromMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.PfaffianBridge.fromMat_coordMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.PfaffianBridge.readEdges_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.PfaffianBridge.fromMat_nd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MTG.PfaffianBridge.strategy_pfaffian' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: fresh build of 19 modules; all 6 bridge targets audited.

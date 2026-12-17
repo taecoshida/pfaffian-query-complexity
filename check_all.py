@@ -17,6 +17,6 @@ with tempfile.TemporaryDirectory() as tmp:
             raise ValueError('Unexpected output from '+name)
         print('PASS',name,flush=True)
 if '--experiments-only' not in sys.argv:
-    for name in ['D3','Binary']:
+    for name in ['D3','Binary','Bridge']:
         subprocess.run([sys.executable,str(root/name/'verify.py'),*sys.argv[1:]],check=True)
 print('Requested checks passed.',flush=True)

@@ -13,10 +13,11 @@ In the binary case, allowing bilinear directions in the second batch yields a co
 - [Unreviewed technical note (PDF)](MTG_007_D3_Technical_Note_R6.pdf) and [LaTeX source](MTG_007_D3_Technical_Note_R6.tex)
 - [Short theorem statement](MTG_007_D3_Expert_Brief_R6.md)
 - [Complete entry-query theorem](D3/Main.lean), declaration `D3.exactTwoBatches`
-- [Binary construction](Binary/Mixed.lean), declaration `MTG.Holes.strategy`
+- [Binary construction on nondegenerate alternating forms](Binary/Mixed.lean), declaration `MTG.Holes.strategy`.
+- [Pfaffian-one adapter and matrix-domain construction](Bridge/PfaffianBridge.lean), declarations `MTG.PfaffianBridge.nd_iff_pf_one`, `coordMat_fromMat`, `fromMat_coordMat`, `readEdges_matrix`, `fromMat_nd_iff` and `strategy_pfaffian`. [Fresh bridge build log](Bridge/build.log).
 - [Reproduction instructions](REPRODUCE.md)
 
-The 36 formal source modules are unchanged from the independently checked archive. The general entry-query theorem and the binary construction are fully formalized in their stated models. The whole negative direction of the mixed-query threshold is a paper proof with partial Lean formalization. Its order-six minimum is a finite computation. More general linear first-batch bounds are open in this manuscript.
+The original 36 Lean modules remain byte-identical to the checked archive. One new cross-development module now proves the binary model adapter, which the original technical note explicitly left unformalized. It uses the very same signed recursive `D3.pf` definition, the two-element field, and the existing binary `Alt.nd` (trivial radical). In every even dimension, an alternating form is nondegenerate exactly when the Pfaffian of its coordinate matrix is one. The coordinate-matrix conversion and its inverse are proved in both directions, including agreement of entry queries. The new matrix-domain theorem establishes the binary upper construction with the exact query counts for every even d ≥ 6, by composing the adapter with the original recovery proof. A clean Lean 4.37.0 build and standard-axiom audits are recorded in the bridge log. This closes the positive construction's representation gap, **not** the whole negative direction of the mixed-query threshold, which remains a paper proof with partial Lean formalization. Its order-six minimum is a finite computation. More general linear first-batch bounds remain open. The original R6 PDF/TeX is preserved as a historical version; its statement that no formal adapter had been supplied is superseded by this addition.
 
 ## Reproduce
 
@@ -26,11 +27,13 @@ Install Python 3.11 or newer and Lean 4.37.0 (Std only).
 python check_all.py
 ```
 
-See REPRODUCE.md for separate proof roots, optional executable path and independent checking scripts. The package has a SHA-256 manifest. Prior literature is discussed in the manuscript. Corrections and literature pointers are welcome.
+The adapter can also be rebuilt alone with `python Bridge/verify.py /path/to/lean` (it rebuilds all of its original dependencies in a fresh temporary root). See REPRODUCE.md for the original separate proof roots, optional executable path and independent checking scripts. The package has a SHA-256 manifest. Prior literature is discussed in the manuscript. Corrections and literature pointers are welcome.
 
 ## Subsequent AI-assisted review (2026-12-17)
 
 The project coordinator received separate review reports from Grok and Claude. Grok reported exhaustive order-four checks over F₅ across all 64 first-batch graphs, without recompiling Lean. Claude reported a clean Lean 4.37.0 build and independent finite checks at order four over F₂, F₃ and F₅, and at order six over F₂ (156 graph types; optimum 14 queries, no type attaining 13). These reports support the entry-query theorem within their tested scope; the actual test scripts, raw logs and immutable reviewed commit identifiers have not been supplied. They do not complete the negative mixed-model formalization, confirm priority, or constitute human peer review. The reviewers differed in their assessment of research significance.
+
+A subsequent user-supplied Muse review reported a clean rebuild of the original proof modules, exhaustive order-six checks over all 32,768 labeled first-batch graphs, and an independent reproduction of the finite mixed-model order-six minimum. It specifically noted the missing formal implication between the binary nondegenerate-form model and the Pfaffian-one promise. This correction was addressed by the new adapter above and tested by the project in the recorded fresh build; Muse's original reports themselves are not accompanied by archived raw logs, scripts or exact reviewed SHAs. The prior-art and significance assessments remain tentative; no human peer review or established priority is claimed.
 
 ## Attribution and publication status
 
